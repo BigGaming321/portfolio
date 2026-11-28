@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BigGaming321@archlinux — June Anthonie Abadia</title>
+  <meta name="description" content="June Anthonie Abadia (BigGaming321) — an interactive Arch Linux / Niri desktop portfolio.">
+  <meta name="theme-color" content="#050505">
+  <meta property="og:title" content="BigGaming321@archlinux — June Anthonie Abadia">
+  <meta property="og:description" content="six seven — step into an Arch Linux workstation.">
+  <meta property="og:image" content="assets/preview.png">
+  <link rel="icon" href="assets/icons/arch.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/intro.css">
+  <link rel="stylesheet" href="css/desktop.css">
+  <link rel="stylesheet" href="css/dolphin.css">
+  <link rel="stylesheet" href="css/animations.css">
+</head>
+<body>
+<main>
+
+  <!-- ═════════════ STAGE ONE · Matrix hacker intro ═════════════ -->
+  <section id="intro" class="intro" aria-label="Introduction">
+    <canvas id="intro-matrix" class="matrix" aria-hidden="true"></canvas>
+    <div id="intro-log" class="bootlog" aria-hidden="true"></div>
+    <div class="intro-vignette" aria-hidden="true"></div>
+
+    <div class="intro-content">
+      <div id="identity" class="identity">
+        <p class="identity-kicker"><span class="live-dot" aria-hidden="true"></span>session · tty1 · archlinux</p>
+        <h1 class="identity-name" data-profile="fullName">June Anthonie Abadia</h1>
+        <p class="identity-handle"><span class="handle-at" aria-hidden="true">@</span><code data-profile="username">BigGaming321</code></p>
+        <p class="identity-status"><span class="status-prompt" aria-hidden="true">&gt;_</span><code data-profile="status">six seven</code></p>
+      </div>
+
+      <div class="term" role="group" aria-label="Terminal">
+        <div class="term-bar">
+          <span class="term-ico" data-icon="terminal"></span>
+          <span class="term-title">alacritty — <span data-profile="username">BigGaming321</span>@archlinux:~</span>
+          <span class="term-ctl" aria-hidden="true"><i></i><i></i><i></i></span>
+        </div>
+        <div id="term-body" class="term-body" aria-hidden="true"></div>
+        <pre class="sr-only">[BigGaming321@archlinux ~]$ whoami
+June Anthonie Abadia
+[BigGaming321@archlinux ~]$ echo $USERNAME
+BigGaming321
+[BigGaming321@archlinux ~]$ echo $STATUS
+six seven</pre>
+      </div>
+    </div>
+
+    <button id="scroll-hint" class="scroll-hint" type="button" aria-label="Scroll down to the desktop">
+      <span>scroll to boot desktop</span>
+      <span class="scroll-chev" data-icon="chevron"></span>
+    </button>
+  </section>
+
+  <!-- ═════════════ STAGE TWO · Arch Linux desktop ═════════════ -->
+  <section id="desktop" class="desktop" aria-label="Arch Linux desktop">
+    <canvas id="desktop-matrix" class="matrix matrix--dim" aria-hidden="true"></canvas>
+    <div id="desktop-log" class="bootlog bootlog--desk" aria-hidden="true"></div>
+    <div class="wallmark" data-icon="arch" aria-hidden="true"></div>
+
+    <!-- Top status bar -->
+    <header class="topbar">
+      <div class="tb-left">
+        <span class="tb-pill tb-arch"><span class="tb-ico" data-icon="arch"></span><span class="tb-arch-txt">arch</span></span>
+        <nav class="tb-pill tb-ws" aria-label="Workspaces">
+          <button type="button" data-ws="1" class="is-active" aria-current="true" aria-label="Workspace 1"></button>
+          <button type="button" data-ws="2" aria-label="Workspace 2"></button>
+          <button type="button" data-ws="3" aria-label="Workspace 3"></button>
+          <button type="button" data-ws="4" aria-label="Workspace 4"></button>
+        </nav>
+      </div>
+      <div class="tb-center"><span id="tb-title">BigGaming321@archlinux</span></div>
+      <div class="tb-right">
+        <span class="tb-pill tb-stats" title="CPU, RAM, network and battery values are simulated decoration — not readings from your device.">
+          <span class="tb-sim">SIM</span>
+          <span class="tb-stat tb-cpu"><span class="tb-ico" data-icon="cpu"></span><span id="tb-cpu">8%</span></span>
+          <span class="tb-stat tb-ram"><span class="tb-ico" data-icon="ram"></span><span id="tb-ram">2.3G</span></span>
+          <span class="tb-stat tb-net"><span class="tb-ico" data-icon="wifi"></span><span id="tb-net">wlan0</span></span>
+          <span class="tb-stat tb-bat"><span class="bat" aria-hidden="true"><span id="tb-bat-fill"></span></span><span id="tb-bat">87%</span></span>
+        </span>
+        <span class="tb-pill tb-clock-pill"><time id="tb-clock"></time></span>
+      </div>
+    </header>
+
+    <!-- Left navigation dock -->
+    <nav class="dock" aria-label="Sections">
+      <button type="button" class="dock-btn" data-open="about" aria-pressed="false">
+        <span class="dock-ico" data-icon="user"></span><span class="dock-label">About</span>
+      </button>
+      <button type="button" class="dock-btn" data-open="projects" aria-pressed="false">
+        <span class="dock-ico" data-icon="projects"></span><span class="dock-label">Projects</span>
+      </button>
+      <button type="button" class="dock-btn" data-open="contact" aria-pressed="false">
+        <span class="dock-ico" data-icon="contact"></span><span class="dock-label">Contact</span>
+      </button>
+    </nav>
+
+    <div id="stage" class="stage" data-ws="1">
+      <p class="ws-empty" aria-live="polite">workspace <span id="ws-empty-n">2</span> · empty<br><span>open a window from the dock to return</span></p>
+
+      <div class="ws-layer">
+        <!-- ── Dolphin file manager ── -->
+        <section id="win-projects" class="window dolphin" data-win="projects" data-title="Projects — Dolphin" tabindex="-1" aria-labelledby="t-projects" hidden>
+          <header class="win-titlebar">
+            <span class="win-ico" data-icon="projects"></span>
+            <h2 id="t-projects" class="win-title">Projects — Dolphin</h2>
+            <div class="win-controls">
+              <button type="button" class="win-btn" data-action="maximize" aria-label="Maximize"><span data-icon="maximize"></span></button>
+              <button type="button" class="win-btn win-btn--close" data-action="close" aria-label="Close"><span data-icon="close"></span></button>
+            </div>
+          </header>
+
+          <div class="fm-toolbar">
+            <button type="button" id="fm-sidebar-toggle" class="fm-tool fm-sidebar-toggle" aria-label="Toggle places panel" aria-expanded="false"><span data-icon="menu"></span></button>
+            <button type="button" id="fm-back" class="fm-tool" aria-label="Back"><span data-icon="back"></span></button>
+            <button type="button" id="fm-forward" class="fm-tool" aria-label="Forward"><span data-icon="forward"></span></button>
+            <button type="button" id="fm-up" class="fm-tool fm-up" aria-label="Up one level"><span data-icon="up"></span></button>
+            <nav id="fm-crumbs" class="fm-crumbs" aria-label="Location"></nav>
+            <div class="fm-views" role="group" aria-label="View mode">
+              <button type="button" class="fm-tool" data-view="icons" aria-label="Icons view"><span data-icon="grid"></span></button>
+              <button type="button" class="fm-tool" data-view="details" aria-label="Details view"><span data-icon="list"></span></button>
+            </div>
+            <label class="fm-search">
+              <span data-icon="search"></span>
+              <input id="fm-search" type="search" placeholder="Filter…" aria-label="Filter items" autocomplete="off" spellcheck="false">
+            </label>
+          </div>
+
+          <div class="fm-body">
+            <aside id="fm-sidebar" class="fm-sidebar" aria-label="Places"></aside>
+            <div class="fm-main">
+              <div id="fm-items" class="fm-items view-icons" role="listbox" aria-label="Folder contents"></div>
+              <p id="fm-empty" class="fm-empty" hidden>This folder is empty.</p>
+            </div>
+            <aside id="fm-info" class="fm-info" aria-label="Information" aria-live="polite"></aside>
+          </div>
+
+          <footer class="fm-status">
+            <span id="fm-status-text">Loading…</span>
+            <label class="fm-zoom"><span>Zoom</span><input id="fm-zoom" type="range" min="56" max="120" step="4" value="80" aria-label="Icon size"></label>
+          </footer>
+        </section>
+
+        <!-- ── About ── -->
+        <section id="win-about" class="window win-about" data-win="about" data-title="About — system info" tabindex="-1" aria-labelledby="t-about" hidden>
+          <header class="win-titlebar">
+            <span class="win-ico" data-icon="user"></span>
+            <h2 id="t-about" class="win-title">About — system info</h2>
+            <div class="win-controls">
+              <button type="button" class="win-btn win-btn--close" data-action="close" aria-label="Close"><span data-icon="close"></span></button>
+            </div>
+          </header>
+          <div id="about-body" class="win-body"></div>
+        </section>
+
+        <!-- ── Contact ── -->
+        <section id="win-contact" class="window win-contact" data-win="contact" data-title="Contact — ~/.config/contacts" tabindex="-1" aria-labelledby="t-contact" hidden>
+          <header class="win-titlebar">
+            <span class="win-ico" data-icon="contact"></span>
+            <h2 id="t-contact" class="win-title">Contact — ~/.config/contacts</h2>
+            <div class="win-controls">
+              <button type="button" class="win-btn win-btn--close" data-action="close" aria-label="Close"><span data-icon="close"></span></button>
+            </div>
+          </header>
+          <div id="contact-body" class="win-body"></div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<noscript><p class="noscript">This desktop needs JavaScript. Projects: <a href="https://github.com/BigGaming321">github.com/BigGaming321</a></p></noscript>
+
+<script src="config/projects.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/matrix.js"></script>
+<script src="js/terminal.js"></script>
+<script src="js/projects.js"></script>
+<script src="js/filemanager.js"></script>
+<script src="js/desktop.js"></script>
+</body>
+</html>

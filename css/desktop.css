@@ -1,0 +1,398 @@
+/* ==========================================================================
+   Stage Two: desktop, top bar, dock, window chrome, About, Contact
+   ========================================================================== */
+.desktop {
+  position: relative;
+  height: 100vh; height: 100dvh;
+  min-height: 520px;
+  overflow: hidden;
+  isolation: isolate;
+  scroll-snap-align: start;
+  background: var(--bg);
+  --topbar-h: 36px;
+  --dock-space: 96px;
+}
+.matrix--dim { opacity: 0.26; }
+.bootlog--desk {
+  left: auto; right: clamp(14px, 2vw, 28px); bottom: 18px;
+  text-align: right;
+  color: rgba(96, 207, 255, 0.17);
+  font-size: 11px;
+}
+.bootlog--desk .ok { color: rgba(57, 255, 138, 0.28); }
+.wallmark {
+  position: absolute; z-index: 0;
+  left: 50%; top: 52%;
+  width: min(46vmin, 420px); height: min(46vmin, 420px);
+  transform: translate(-50%, -50%);
+  color: var(--cyan);
+  opacity: 0.035;
+  pointer-events: none;
+}
+.wallmark svg { width: 100%; height: 100%; }
+
+/* ── Top bar (waybar / niri style) ─────────────────────────── */
+.topbar {
+  position: absolute; z-index: 60;
+  top: 0; left: 0; right: 0;
+  height: var(--topbar-h);
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  padding: 0 8px;
+  background: rgba(5, 8, 10, 0.78);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+  font: 500 12px var(--mono);
+  color: var(--text);
+  transform: translateY(-100%);
+  transition: transform 0.6s var(--ease) 0.1s;
+}
+.desktop.is-booted .topbar { transform: none; }
+.tb-left, .tb-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.tb-center {
+  flex: 1; min-width: 0;
+  text-align: center;
+  color: var(--muted);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+}
+.tb-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  height: 26px; padding: 0 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(0, 255, 255, 0.025);
+  white-space: nowrap;
+}
+.tb-ico { display: inline-grid; width: 14px; height: 14px; color: var(--cyan); flex: none; }
+.tb-ico svg { width: 100%; height: 100%; }
+.tb-arch .tb-ico { width: 15px; height: 15px; filter: drop-shadow(0 0 4px rgba(0, 255, 255, 0.45)); }
+.tb-arch-txt { color: var(--cyan); letter-spacing: 0.04em; }
+
+.tb-ws { gap: 5px; padding: 0 8px; }
+.tb-ws button {
+  width: 9px; height: 9px; padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+  transition: width 0.3s var(--ease), background-color 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+.tb-ws button:hover { border-color: var(--cyan); background: rgba(0, 255, 255, 0.2); }
+.tb-ws button.is-active {
+  width: 24px;
+  background: var(--cyan);
+  border-color: var(--cyan);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.5);
+}
+.tb-stats { gap: 12px; cursor: help; }
+.tb-sim {
+  font-size: 9px; letter-spacing: 0.12em;
+  padding: 1px 5px; border-radius: 4px;
+  border: 1px solid var(--border-mid);
+  color: var(--dim);
+}
+.tb-stat { display: inline-flex; align-items: center; gap: 5px; font-variant-numeric: tabular-nums; }
+.tb-stat > span:last-child { min-width: 3ch; }
+.bat {
+  position: relative; width: 20px; height: 10px;
+  border: 1px solid var(--blue); border-radius: 2px;
+}
+.bat::after { content: ""; position: absolute; right: -3px; top: 2.5px; width: 2px; height: 3px; background: var(--blue); border-radius: 0 1px 1px 0; }
+.bat span { position: absolute; left: 1px; top: 1px; bottom: 1px; max-width: calc(100% - 2px); background: var(--blue); border-radius: 1px; transition: width 0.6s; }
+.tb-clock-pill { color: var(--text-hi); }
+
+/* ── Dock (left navigation) ────────────────────────────────── */
+.dock {
+  position: absolute; z-index: 55;
+  left: 14px; top: 50%;
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 7px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow);
+  transform: translate(calc(-100% - 20px), -50%);
+  transition: transform 0.6s var(--ease) 0.2s;
+}
+.desktop.is-booted .dock { transform: translate(0, -50%); }
+.dock-btn {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  width: 64px; height: 62px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.25s;
+}
+.dock-ico { width: 22px; height: 22px; display: inline-grid; }
+.dock-ico svg { width: 100%; height: 100%; }
+.dock-label { font: 500 10.5px var(--ui); letter-spacing: 0.03em; }
+.dock-btn::before { /* open-window indicator */
+  content: "";
+  position: absolute; left: -8px; top: 50%;
+  width: 3px; height: 0;
+  border-radius: 3px;
+  background: var(--cyan);
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.7);
+  transform: translateY(-50%);
+  transition: height 0.3s var(--ease);
+}
+.dock-btn:hover {
+  color: var(--cyan);
+  background: rgba(0, 255, 255, 0.06);
+  border-color: var(--border);
+  box-shadow: 0 0 16px rgba(0, 255, 255, 0.08);
+}
+.dock-btn.is-open { color: var(--text); }
+.dock-btn.is-open::before { height: 10px; }
+.dock-btn.is-focused {
+  color: var(--cyan);
+  background: rgba(0, 255, 255, 0.1);
+  border-color: var(--border-mid);
+}
+.dock-btn.is-focused::before { height: 26px; }
+
+/* ── Stage & workspaces ────────────────────────────────────── */
+.stage {
+  position: absolute; z-index: 10;
+  top: var(--topbar-h); left: 0; right: 0; bottom: 0;
+}
+.ws-layer {
+  position: absolute; inset: 0;
+  transition: transform 0.5s var(--ease), opacity 0.4s var(--ease), visibility 0.5s;
+}
+.stage:not([data-ws="1"]) .ws-layer {
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translateY(-8%);
+}
+.stage[data-dir="up"]:not([data-ws="1"]) .ws-layer { transform: translateY(8%); }
+.ws-empty {
+  position: absolute; left: 50%; top: 50%;
+  margin: 0;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  font: 13px/1.8 var(--mono);
+  color: var(--muted);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease) 0.15s;
+  pointer-events: none;
+}
+.ws-empty span { color: var(--dim); font-size: 11.5px; }
+.stage:not([data-ws="1"]) .ws-empty { opacity: 1; }
+
+/* ── Window chrome ─────────────────────────────────────────── */
+.window[hidden] { display: none; }
+.window {
+  --w: min(560px, calc(100% - 2 * var(--dock-space)));
+  --h: auto;
+  position: absolute;
+  left: 50%; top: 50%;
+  width: var(--w); height: var(--h);
+  max-height: calc(100% - 28px);
+  display: flex; flex-direction: column;
+  background: var(--surface);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  outline: none;
+  opacity: 0;
+  transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(0.955);
+  transition:
+    opacity 0.28s ease,
+    transform 0.34s var(--ease),
+    border-color 0.25s, box-shadow 0.25s,
+    width 0.34s var(--ease), height 0.34s var(--ease);
+  pointer-events: none;
+}
+.window.is-open {
+  opacity: 1;
+  transform: translate(calc(-50% + var(--dx, 0px)), calc(-50% + var(--dy, 0px))) scale(1);
+  pointer-events: auto;
+}
+.window.is-focused {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow), 0 0 0 1px rgba(0, 255, 255, 0.07), 0 0 32px rgba(0, 255, 255, 0.09);
+}
+.window.is-dragging { transition: opacity 0.28s, border-color 0.25s, box-shadow 0.25s; user-select: none; }
+.window.is-max {
+  --w: calc(100% - var(--dock-space) - 16px) !important;
+  --h: calc(100% - 16px) !important;
+  --dx: calc(var(--dock-space) / 2 - 4px) !important;
+  --dy: 0px !important;
+  max-height: none;
+}
+
+.win-titlebar {
+  flex: none;
+  display: flex; align-items: center; gap: 10px;
+  height: 38px; padding: 0 6px 0 12px;
+  border-bottom: 1px solid rgba(0, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.018);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+}
+.window.is-dragging .win-titlebar { cursor: grabbing; }
+.win-ico { width: 16px; height: 16px; color: var(--cyan); display: inline-grid; flex: none; }
+.win-ico svg { width: 100%; height: 100%; }
+.win-title {
+  flex: 1; min-width: 0;
+  margin: 0;
+  font: 500 13px var(--ui);
+  text-align: center;
+  color: var(--muted);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  transition: color 0.2s;
+}
+.window.is-focused .win-title { color: var(--text-hi); }
+.win-controls { display: flex; gap: 4px; flex: none; }
+.win-btn {
+  width: 26px; height: 26px;
+  display: grid; place-items: center;
+  padding: 0; border: 0; border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  transition: background-color 0.2s, color 0.2s;
+}
+.win-btn span { width: 14px; height: 14px; display: inline-grid; }
+.win-btn svg { width: 100%; height: 100%; }
+.win-btn:hover { background: rgba(0, 255, 255, 0.12); color: var(--cyan); }
+.win-btn--close:hover { background: rgba(255, 59, 92, 0.85); color: #fff; }
+.win-body { flex: 1; min-height: 0; overflow: auto; }
+
+/* ── About (neofetch) ──────────────────────────────────────── */
+.win-about { --w: min(760px, calc(100% - 2 * var(--dock-space))); }
+.neofetch {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 30px;
+  align-items: center;
+  padding: 24px 26px 18px;
+  font: 12.5px/1.6 var(--mono);
+}
+.neo-logo {
+  margin: 0;
+  font: 700 10px/1.18 var(--mono);
+  color: var(--cyan);
+  text-shadow: 0 0 10px rgba(0, 255, 255, 0.28);
+}
+.neo-head { margin: 0; font-weight: 700; color: var(--text-hi); }
+.neo-user { color: var(--cyan); }
+.neo-rule { margin: 0 0 6px; color: var(--dim); overflow: hidden; }
+.neo-info dl { margin: 0; }
+.neo-info dl div { display: flex; gap: 8px; }
+.neo-info dt { color: var(--cyan); font-weight: 700; min-width: 9.5ch; }
+.neo-info dt::after { content: ":"; }
+.neo-info dd { margin: 0; color: var(--text); }
+.neo-dim { color: var(--dim); }
+.neo-colors { display: flex; gap: 0; margin: 12px 0 0; }
+.neo-colors i { width: 22px; height: 14px; display: block; }
+.about-txt {
+  margin: 0 26px 24px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--border);
+}
+.about-txt h3 { margin: 0 0 8px; font: 500 12.5px var(--mono); color: var(--cyan); }
+.about-txt p { margin: 0; color: var(--text); line-height: 1.65; font-size: 14.5px; max-width: 62ch; }
+
+/* ── Contact ───────────────────────────────────────────────── */
+.win-contact { --w: min(520px, calc(100% - 2 * var(--dock-space))); }
+#contact-body { padding: 18px 20px 20px; }
+.contact-path { margin: 0 0 12px; font: 12.5px var(--mono); color: var(--cyan); }
+.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.c-row {
+  display: grid;
+  grid-template-columns: 38px 1fr auto;
+  align-items: center; gap: 12px;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.25);
+  color: var(--text);
+  text-decoration: none;
+  transition: border-color 0.2s, background-color 0.2s, box-shadow 0.25s, transform 0.2s var(--ease);
+}
+a.c-row:hover {
+  border-color: var(--border-strong);
+  background: rgba(0, 255, 255, 0.06);
+  box-shadow: 0 0 18px rgba(0, 255, 255, 0.08);
+}
+.c-ico {
+  width: 38px; height: 38px;
+  display: grid; place-items: center;
+  border-radius: 9px;
+  background: rgba(0, 255, 255, 0.07);
+  color: var(--cyan);
+}
+.c-ico svg { width: 18px; height: 18px; }
+.c-text { display: flex; flex-direction: column; min-width: 0; }
+.c-label { font: 600 13.5px var(--ui); }
+.c-value { font: 12px var(--mono); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.c-arrow { width: 16px; height: 16px; color: var(--muted); display: inline-grid; transition: color 0.2s; }
+.c-arrow svg { width: 100%; height: 100%; }
+a.c-row:hover .c-arrow { color: var(--cyan); }
+.c-row.is-placeholder { border-style: dashed; opacity: 0.55; }
+.c-row.is-placeholder .c-ico { color: var(--dim); background: rgba(255, 255, 255, 0.03); }
+.c-tag { font: 10px var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+.contact-note { margin: 14px 0 0; font-size: 12px; color: var(--dim); }
+.contact-note code { color: var(--muted); }
+
+/* ── Responsive ────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .tb-ram, .tb-net { display: none; }
+}
+@media (max-width: 1024px) {
+  .desktop { --dock-space: 84px; }
+  .dock { left: 10px; }
+  .dock-btn { width: 58px; height: 58px; }
+  .neofetch { grid-template-columns: 1fr; gap: 16px; }
+  .neo-logo { font-size: 7.5px; }
+}
+@media (max-width: 760px) {
+  .desktop { --topbar-h: 40px; --dock-space: 0px; min-height: 480px; }
+  .topbar { padding: 0 6px; gap: 6px; }
+  .tb-center, .tb-arch-txt, .tb-cpu, .tb-sim { display: none; }
+  .tb-stats { gap: 8px; }
+  .tb-pill { padding: 0 9px; }
+
+  .dock {
+    left: 50%; top: auto;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    flex-direction: row;
+    padding: 5px;
+    transform: translate(-50%, calc(100% + 30px));
+  }
+  .desktop.is-booted .dock { transform: translate(-50%, 0); }
+  .dock-btn { width: 76px; height: 52px; }
+  .dock-btn::before { left: 50%; top: auto; bottom: -6px; width: 0; height: 3px; transform: translateX(-50%); transition: width 0.3s var(--ease); }
+  .dock-btn.is-open::before { width: 10px; height: 3px; }
+  .dock-btn.is-focused::before { width: 26px; height: 3px; }
+
+  .stage { bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .window,
+  .win-about,
+  .win-contact {
+    --w: calc(100% - 16px);
+    --dx: 0px !important;
+    --dy: 0px !important;
+    max-height: calc(100% - 16px);
+    border-radius: 12px;
+  }
+  .win-titlebar { cursor: default; touch-action: auto; }
+  .win-btn { width: 34px; height: 34px; }
+  .win-btn[data-action="maximize"] { display: none; }
+  .neofetch { padding: 18px 16px 12px; font-size: 12px; }
+  .neo-logo { display: none; }
+  .about-txt { margin: 0 16px 18px; }
+  #contact-body { padding: 14px; }
+  .wallmark { top: 46%; }
+}
+@media (max-width: 380px) {
+  .tb-net { display: none; }
+  .dock-btn { width: 68px; }
+}

@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Keyframes + reduced-motion handling
+   ========================================================================== */
+@keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; box-shadow: 0 0 10px rgba(57, 255, 138, 0.7); }
+  50% { opacity: 0.45; box-shadow: 0 0 3px rgba(57, 255, 138, 0.3); }
+}
+
+/* Gentle drift — not a bounce */
+@keyframes drift {
+  0%, 100% { transform: translateY(0); opacity: 0.55; }
+  50% { transform: translateY(4px); opacity: 1; }
+}
+
+@keyframes select-pop {
+  from { transform: scale(0.97); box-shadow: 0 0 0 1px rgba(0, 255, 255, 0.3), 0 0 32px rgba(0, 255, 255, 0.28); }
+  to { transform: scale(1); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* One-shot chromatic glitch when the name is revealed */
+@keyframes glitch-in {
+  0% { text-shadow: -3px 0 rgba(255, 59, 92, 0.7), 3px 0 rgba(0, 255, 255, 0.8); clip-path: inset(0 0 60% 0); }
+  12% { text-shadow: 3px 0 rgba(255, 59, 92, 0.6), -3px 0 rgba(0, 255, 255, 0.8); clip-path: inset(40% 0 10% 0); }
+  24% { text-shadow: -2px 0 rgba(96, 207, 255, 0.8), 2px 0 rgba(57, 255, 138, 0.5); clip-path: inset(10% 0 30% 0); }
+  36% { text-shadow: 0 0 22px rgba(0, 255, 255, 0.22); clip-path: inset(0); }
+  48% { text-shadow: 1px 0 rgba(255, 59, 92, 0.5), -1px 0 rgba(0, 255, 255, 0.6); }
+  60%, 100% { text-shadow: 0 0 22px rgba(0, 255, 255, 0.22); clip-path: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0s !important;
+  }
+  .intro-content { transform: none; }
+  .cursor { animation: none; }
+}
