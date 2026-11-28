@@ -37,7 +37,7 @@
 | | Project | Stack | |
 |:-:|---|---|---|
 | 🟢 | **[E-HAW](https://github.com/BigGaming321/ehaw)** | ![HTML](https://img.shields.io/badge/HTML-050505?style=flat-square&logo=html5&logoColor=60CFFF) ![CSS](https://img.shields.io/badge/CSS-050505?style=flat-square&logo=css3&logoColor=60CFFF) ![JS](https://img.shields.io/badge/JavaScript-050505?style=flat-square&logo=javascript&logoColor=60CFFF) | A web-based barangay grievance management system. |
-| 🔴 | **Five Nights at Sir Ryan** | ![C++](https://img.shields.io/badge/C%2B%2B-050505?style=flat-square&logo=cplusplus&logoColor=60CFFF) | A Five Nights-inspired game project *(private)*. |
+| 🟢 | **[Five Nights at Sir Ryan](https://github.com/BigGaming321/fivenightsatyupi)** | ![C++](https://img.shields.io/badge/C%2B%2B-050505?style=flat-square&logo=cplusplus&logoColor=60CFFF) | A Five Nights-inspired game project. |
 
 <div align="center">
 

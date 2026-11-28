@@ -43,13 +43,10 @@ window.PORTFOLIO_CONFIG = {
     },
     {
       name: "Five Nights at Sir Ryan",
-      repo: "five-nights-at-sir-ryan",
+      repo: "fivenightsatyupi",
       tech: ["C++"],
       description: "A Five Nights-inspired game project.",
-      // The public GitHub API returns 404 for this repo (checked 2026-11-28),
-      // which is what GitHub does for private repositories. Change this if
-      // the repository is made public or renamed.
-      fallbackVisibility: "private"
+      fallbackVisibility: "public"
     }
   ],
 
